@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claremont Colleges at SIOP 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #981A31;
+            --teal: #00546B;
+            --purple: #5E2154;
+            --cream: #FFF8F0;
+            --gold: #D4AF37;
+            --charcoal: #2C2C2C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #FFE8D6 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(152, 26, 49, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 84, 107, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(94, 33, 84, 0.03) 0%, transparent 50%);
+            animation: float 20s infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            to {
+                transform: translate(3%, 3%);
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo-badge {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 8px 30px rgba(152, 26, 49, 0.15);
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.2rem;
+            color: var(--burgundy);
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .at-symbol {
+            font-size: 2rem;
+            color: var(--teal);
+            font-weight: 900;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--burgundy) 0%, var(--purple) 50%, var(--teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(152, 26, 49, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .date-banner {
+            background: var(--burgundy);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(152, 26, 49, 0.3);
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .date-banner h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .date-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .sessions-grid {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .session-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 6px solid var(--burgundy);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        .session-card:nth-child(1) { animation-delay: 0.1s; border-left-color: var(--burgundy); }
+        .session-card:nth-child(2) { animation-delay: 0.2s; border-left-color: var(--teal); }
+        .session-card:nth-child(3) { animation-delay: 0.3s; border-left-color: var(--purple); }
+        .session-card:nth-child(4) { animation-delay: 0.4s; border-left-color: var(--burgundy); }
+        .session-card:nth-child(5) { animation-delay: 0.5s; border-left-color: var(--teal); }
+        .session-card:nth-child(6) { animation-delay: 0.6s; border-left-color: var(--purple); }
+        .session-card:nth-child(7) { animation-delay: 0.7s; border-left-color: var(--burgundy); }
+        .session-card:nth-child(8) { animation-delay: 0.8s; border-left-color: var(--teal); }
+        .session-card:nth-child(9) { animation-delay: 0.9s; border-left-color: var(--purple); }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(152, 26, 49, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .link-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--burgundy);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .link-button:hover {
+            background: var(--charcoal);
+            transform: translateX(5px);
+        }
+
+        .faculty-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            margin-bottom: 10px;
+        }
+
+        .session-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .session-details {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            background: var(--burgundy);
+            color: white;
+        }
+
+        .footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            animation: slideUp 0.8s ease-out 1s backwards;
+        }
+
+        .footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .highlight-box h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .star-decoration {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            display: inline-block;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.9); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .logo-badge {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+
+            .session-card {
+                padding: 20px;
+            }
+
+            .faculty-name {
+                font-size: 1.3rem;
+            }
+
+            .session-title {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+    <script>
+        // ============================================
+        // ADD YOUR SESSION LINKS HERE (one per session)
+        // ============================================
+        const sessionLinks = [
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146769", // Session 1: David Day - Leadership Development (Morning)
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146780", // Session 2: David Day - Leadership Development (Afternoon)
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5145895", // Session 3: Jennifer Feitosa - Diversity Resistance
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146020", // Session 4: Gloria Gonzalez-Morales - Worker Well-Being
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146232", // Session 5: Steven Zhou - Tableau Data Visualization
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146247", // Session 6: Jennifer Feitosa - Beyond Traditional Team
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146386", // Session 7: Steven Zhou - Escape Rooms Research Method
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146404", // Session 8: Gloria Gonzalez-Morales - DIY KSAOs
+            "https://whova.com/portal/webapp/NZhhJukv0zOOQTz26UZv/Agenda/5146639", // Session 9: Steven Zhou - Beyond the Linear Path
+        ];
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const sessionCards = document.querySelectorAll('.session-card');
+            
+            sessionCards.forEach((card, index) => {
+                if (sessionLinks[index] && sessionLinks[index].trim() !== '') {
+                    // Add link button
+                    const linkButton = document.createElement('a');
+                    linkButton.href = sessionLinks[index];
+                    linkButton.className = 'link-button';
+                    linkButton.textContent = 'View Session Details →';
+                    linkButton.target = '_blank';
+                    card.appendChild(linkButton);
+                    
+                    // Make entire card clickable (optional - button is primary CTA)
+                    card.classList.add('has-link');
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-badge">CLAREMONT COLLEGES</div>
+                <span class="at-symbol">@</span>
+                <div class="logo-badge" style="background: var(--teal); color: white;">SIOP 2026</div>
+            </div>
+            <h1>Your Faculty<br>in New Orleans</h1>
+            <p class="subtitle">Making Waves in I-O Psychology</p>
+        </div>
+
+        <div class="date-banner">
+            <h2>📍 April 29 - May 2, 2026</h2>
+            <p>New Orleans Marriott & Sheraton New Orleans | Louisiana</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3><span class="star-decoration">★</span>9 Can't-Miss Sessions<span class="star-decoration">★</span></h3>
+            <p>Featuring cutting-edge research in leadership, data visualization, team dynamics, diversity, and well-being</p>
+        </div>
+
+        <div class="sessions-grid">
+            <div class="session-card">
+                <div class="faculty-name">David Day</div>
+                <div class="session-title">Leadership Development Principles, Practices, and Processes <span style="background: var(--gold); color: var(--charcoal); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; margin-left: 8px;">Extra Fee</span></div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Wed, April 29 | 8:00 AM - 12:00 PM (Morning Session)</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--teal);">📍</div>
+                        <span>Workshop 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">David Day</div>
+                <div class="session-title">Leadership Development Principles, Practices, and Processes <span style="background: var(--gold); color: var(--charcoal); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; margin-left: 8px;">Extra Fee</span></div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Wed, April 29 | 1:00 PM - 5:00 PM (Afternoon Session)</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--teal);">📍</div>
+                        <span>Workshop 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Jennifer Feitosa</div>
+                <div class="session-title">From Silence to Backlash: The Costs of Diversity Resistance and How to Move Forward</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Thu, April 30 | 2:00 PM - 3:20 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--purple);">📍</div>
+                        <span>Room 202</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Gloria Gonzalez-Morales</div>
+                <div class="session-title">Alliance: Worker Well-Being Research and Practice</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Thu, April 30 | 5:00 PM - 5:50 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--teal);">📍</div>
+                        <span>Rooms 215/216</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Steven Zhou</div>
+                <div class="session-title">Using Tableau for Data Visualization in the Organizational Sciences</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Fri, May 1 | 1:00 PM - 1:50 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--purple);">📍</div>
+                        <span>Room R5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Jennifer Feitosa</div>
+                <div class="session-title">Beyond the Traditional Team: Virtuality, Multiple Membership, and Human–Agent Teaming</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Fri, May 1 | 2:00 PM - 3:20 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--teal);">📍</div>
+                        <span>Rooms 218/219</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Steven Zhou</div>
+                <div class="session-title">Demonstrating the Use of Escape Rooms as a Novel Research Method</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Fri, May 1 | 5:00 PM - 5:50 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--purple);">📍</div>
+                        <span>Room R6</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Gloria Gonzalez-Morales</div>
+                <div class="session-title">DIY KSAOs 3.0: Career Exploration for I-O Graduate Students</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Sat, May 2 | 8:00 AM - 9:20 AM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--teal);">📍</div>
+                        <span>Room B2-1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="faculty-name">Steven Zhou</div>
+                <div class="session-title">Beyond the Linear Path: Navigating Complex and Meaningful Careers</div>
+                <div class="session-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <span>Sat, May 2 | 2:00 PM - 2:50 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon" style="background: var(--purple);">📍</div>
+                        <span>Room 229</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎺 See You in NOLA! 🎺</h3>
+            <p>Don't miss the opportunity to attend these innovative sessions from Claremont Colleges faculty.<br>
+            Network, learn, and celebrate excellence in Industrial-Organizational Psychology!</p>
+            <p style="margin-top: 20px; font-size: 0.95rem; opacity: 0.7;">
+                For the full SIOP 2026 program: <a href="https://www.siop.org/events/the-annual-conference/program/schedule/" target="_blank" style="color: var(--gold); text-decoration: none; font-weight: 700; border-bottom: 2px solid var(--gold);">siop.org/annual-conference</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
